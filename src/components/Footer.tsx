@@ -59,6 +59,12 @@ export default function Footer() {
               >
                 Contact
               </Link>
+              <a href="https://www.constructioncopilot.com" className="block text-sm text-zinc-600 hover:text-white transition-colors">
+                Construction Copilot
+              </a>
+              <a href="https://www.constructioncopilot.com/blog" className="block text-sm text-zinc-600 hover:text-white transition-colors">
+                Earned value lessons
+              </a>
             </div>
           </div>
           <div>
