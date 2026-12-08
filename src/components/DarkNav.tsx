@@ -26,7 +26,9 @@ const NAV_ITEMS: NavItem[] = [
     href: "https://www.constructioncopilot.com",
     children: [
       { href: "https://www.constructioncopilot.com", label: "Construction Copilot GPT" },
-      { href: "https://www.constructioncopilot.com/daily-report", label: "Daily Report" },
+      { href: "https://www.constructioncopilot.com/products#daily-report", label: "Daily Report" },
+      { href: "https://www.constructioncopilot.com/drawings", label: "Drawings" },
+      { href: "https://www.constructioncopilot.com/blog", label: "Earned value lessons" },
     ],
   },
   { href: "/about", label: "About" },
