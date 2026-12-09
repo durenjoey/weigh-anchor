@@ -594,6 +594,7 @@ export const clients: Client[] = [
   { id: 'kipnuk', name: 'Native Village of Kipnuk', location: 'Kipnuk', state: 'AK', coordinates: { lat: 59.94, lng: -164.04 }, category: 'Tribal Nation' },
   { id: 'tununak', name: 'Native Village of Tununak', location: 'Tununak', state: 'AK', coordinates: { lat: 60.58, lng: -165.26 }, category: 'Tribal Nation' },
   { id: 'venetie', name: 'Native Village of Venetie Tribal Government', location: 'Venetie', state: 'AK', coordinates: { lat: 67.01, lng: -146.42 }, category: 'Tribal Nation' },
+  { id: 'kotlik', name: 'Village of Kotlik', location: 'Kotlik', state: 'AK', coordinates: { lat: 63.03, lng: -163.55 }, category: 'Tribal Nation' },
   // Tribal Nations — Lower 48
   { id: 'crow-nation', name: 'Crow Nation', location: 'Crow Agency', state: 'MT', coordinates: { lat: 45.5347, lng: -107.9403 }, category: 'Tribal Nation' },
   { id: 'confederated-tribes', name: 'Confederated Tribes of Coos, Lower Umpqua and Siuslaw', location: 'Coos Bay', state: 'OR', coordinates: { lat: 43.3665, lng: -124.2179 }, category: 'Tribal Nation' },
@@ -605,7 +606,7 @@ export const clients: Client[] = [
   { id: 'quinault', name: 'Quinault Indian Nation', location: 'Taholah', state: 'WA', coordinates: { lat: 47.3431, lng: -124.2881 }, category: 'Tribal Nation' },
   { id: 'red-cliff', name: 'Red Cliff Band of Lake Superior Chippewa', location: 'Bayfield', state: 'WI', coordinates: { lat: 46.8456, lng: -90.8181 }, category: 'Tribal Nation' },
   { id: 'red-lake', name: 'Red Lake Band of Chippewa Indians', location: 'Red Lake', state: 'MN', coordinates: { lat: 47.8744, lng: -95.0181 }, category: 'Tribal Nation' },
-  { id: 'sac-fox', name: 'Sac and Fox Nation', location: 'Reserve', state: 'KS', coordinates: { lat: 39.7456, lng: -95.3181 }, category: 'Tribal Nation' },
+  { id: 'sac-fox', name: 'Sac and Fox Nation of Missouri in Kansas and Nebraska', location: 'Reserve', state: 'KS', coordinates: { lat: 39.7456, lng: -95.3181 }, category: 'Tribal Nation' },
   { id: 'salt-river', name: 'Salt River Pima-Maricopa Indian Community', location: 'Scottsdale', state: 'AZ', coordinates: { lat: 33.5456, lng: -111.8847 }, category: 'Tribal Nation' },
   { id: 'absentee-shawnee', name: 'Absentee Shawnee Tribe', location: 'Shawnee', state: 'OK', coordinates: { lat: 35.3273, lng: -96.9253 }, category: 'Tribal Nation' },
   { id: 'seneca-cayuga', name: 'Seneca-Cayuga Nation', location: 'Miami', state: 'OK', coordinates: { lat: 36.8747, lng: -94.8775 }, category: 'Tribal Nation' },
@@ -624,8 +625,11 @@ export const clients: Client[] = [
   { id: 'seminole-ok', name: 'Seminole Nation of Oklahoma', location: 'Wewoka', state: 'OK', coordinates: { lat: 35.16, lng: -96.49 }, category: 'Tribal Nation' },
   { id: 'skokomish', name: 'Skokomish Indian Tribe', location: 'Skokomish', state: 'WA', coordinates: { lat: 47.34, lng: -123.14 }, category: 'Tribal Nation' },
   { id: 'tulalip', name: 'Tulalip Tribes', location: 'Tulalip', state: 'WA', coordinates: { lat: 48.07, lng: -122.29 }, category: 'Tribal Nation' },
+  { id: 'oglala', name: 'Oglala Sioux Tribe', location: 'Pine Ridge', state: 'SD', coordinates: { lat: 43.03, lng: -102.56 }, category: 'Tribal Nation' },
+  { id: 'sac-fox-ok', name: 'Sac and Fox Nation', location: 'Stroud', state: 'OK', coordinates: { lat: 35.75, lng: -96.66 }, category: 'Tribal Nation' },
   // Federal Government
   { id: 'va-portland', name: 'Department of Veterans Affairs', location: 'Portland', state: 'OR', coordinates: { lat: 45.4972, lng: -122.6847 }, category: 'Federal Government' },
+  { id: 'va-spokane', name: 'Department of Veterans Affairs', location: 'Spokane', state: 'WA', coordinates: { lat: 47.66, lng: -117.43 }, category: 'Federal Government' },
   { id: 'cnmi-saipan', name: 'CNMI Government', location: 'Saipan', state: 'CNMI', coordinates: { lat: 15.1850, lng: 145.7493 }, category: 'Federal Government' },
   { id: 'cnmi-tinian', name: 'CNMI Government', location: 'Tinian', state: 'CNMI', coordinates: { lat: 15.0028, lng: 145.6367 }, category: 'Federal Government' },
   { id: 'cnmi-rota', name: 'CNMI Government', location: 'Rota', state: 'CNMI', coordinates: { lat: 14.1491, lng: 145.2117 }, category: 'Federal Government' },
