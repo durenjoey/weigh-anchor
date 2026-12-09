@@ -70,7 +70,7 @@ const nextConfig: NextConfig = {
       { source: "/products/daily-report/terms", destination: "https://www.constructioncopilot.com/terms", permanent: true },
       { source: "/products", destination: "https://www.constructioncopilot.com", permanent: true },
       { source: "/products/daily-report", destination: "https://www.constructioncopilot.com/daily-report", permanent: true },
-      { source: "/products/construction-copilot-gpt", destination: "https://www.constructioncopilot.com", permanent: true },
+      { source: "/products/construction-copilot-gpt", destination: "https://www.constructioncopilot.com/construction-copilot-gpt", permanent: true },
       // Legacy routes from the pre-redesign site (deleted pages that Search
       // Console may still have indexed).
       { source: "/construction-copilot", destination: "https://www.constructioncopilot.com", permanent: true },

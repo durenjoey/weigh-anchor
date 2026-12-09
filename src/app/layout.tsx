@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.weighanchor.com"),
   title: "Weigh Anchor | AI & Automation Implementation, Construction PM",
   description:
-    "Veteran-owned firm that implements AI and automation and manages construction projects for federal, tribal and private clients in 18 states and a U.S. territory.",
+    "Veteran-owned firm that implements AI and automation and manages construction projects for federal, tribal and private clients in 19 states and a U.S. territory.",
   keywords: [
     "SDVOSB construction management",
     "veteran-owned construction",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Weigh Anchor | AI & Automation Implementation, Construction PM",
     description:
-      "Veteran-owned firm that implements AI and automation and manages construction projects for federal, tribal and private clients in 18 states and a U.S. territory.",
+      "Veteran-owned firm that implements AI and automation and manages construction projects for federal, tribal and private clients in 19 states and a U.S. territory.",
     images: [
       {
         url: "/assets/images/weigh-anchor-og-default.jpg",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Weigh Anchor | AI & Automation Implementation, Construction PM",
     description:
-      "Veteran-owned firm that implements AI and automation and manages construction projects for federal, tribal and private clients in 18 states and a U.S. territory.",
+      "Veteran-owned firm that implements AI and automation and manages construction projects for federal, tribal and private clients in 19 states and a U.S. territory.",
     images: ["/assets/images/weigh-anchor-og-default.jpg"],
   },
 };
@@ -98,7 +98,7 @@ export default function RootLayout({
               legalName: "Weigh Anchor LLC",
               url: "https://www.weighanchor.com",
               logo: "https://www.weighanchor.com/assets/logos/weigh_anchor_logo_v2.png",
-              description: "Veteran-owned firm that implements AI and automation and manages construction projects for federal, tribal and private clients in 18 states and a U.S. territory.",
+              description: "Veteran-owned firm that implements AI and automation and manages construction projects for federal, tribal and private clients in 19 states and a U.S. territory.",
               telephone: "+1-407-687-3792",
               email: "info@weighanchor.com",
               founder: {

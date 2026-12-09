@@ -25,7 +25,7 @@ const NAV_ITEMS: NavItem[] = [
     // redirects cross-origin, which the CSP (connect-src) blocks on every page.
     href: "https://www.constructioncopilot.com",
     children: [
-      { href: "https://www.constructioncopilot.com", label: "Construction Copilot GPT" },
+      { href: "https://www.constructioncopilot.com/construction-copilot-gpt", label: "Construction Copilot GPT" },
       { href: "https://www.constructioncopilot.com/products#daily-report", label: "Daily Report" },
       { href: "https://www.constructioncopilot.com/drawings", label: "Drawings" },
       { href: "https://www.constructioncopilot.com/blog", label: "Earned value lessons" },
