@@ -99,7 +99,6 @@ export default function RootLayout({
               url: "https://www.weighanchor.com",
               logo: "https://www.weighanchor.com/assets/logos/weigh_anchor_logo_v2.png",
               description: "Veteran-owned firm that implements AI and automation and manages construction projects for federal, tribal and private clients in 19 states and a U.S. territory.",
-              telephone: "+1-407-687-3792",
               email: "info@weighanchor.com",
               founder: {
                 "@type": "Person",

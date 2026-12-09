@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Phone, Mail, MapPin, Clock } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Clock } from "lucide-react";
 import Link from "next/link";
 import DarkNav from "@/components/DarkNav";
 import Footer from "@/components/Footer";
@@ -87,7 +87,7 @@ export default function ContactPage() {
     } catch {
       setSubmitStatus({
         type: 'error',
-        message: 'Unable to send message. Please try again or call us directly.'
+        message: 'Unable to send message. Please try again or email info@weighanchor.com.'
       });
     } finally {
       setIsSubmitting(false);
@@ -138,9 +138,8 @@ export default function ContactPage() {
       <FadeIn>
         <section className="border-y-2 border-zinc-800 bg-zinc-900/30">
           <div className="container mx-auto px-4 lg:px-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-x-2 divide-zinc-800">
+            <div className="grid grid-cols-2 md:grid-cols-3 divide-x-2 divide-zinc-800">
               {[
-                { icon: Phone, label: "Phone", value: "(407) 687-3792", href: "tel:+14076873792" },
                 { icon: Mail, label: "Email", value: "info@weighanchor.com", href: "mailto:info@weighanchor.com" },
                 { icon: MapPin, label: "Headquarters", value: "Snohomish, WA" },
                 { icon: Clock, label: "Hours", value: "Mon\u2013Fri, 8\u20136 PST" },
@@ -354,26 +353,6 @@ export default function ContactPage() {
                           {cert}
                         </div>
                       ))}
-                    </div>
-                  </div>
-                </FadeIn>
-
-                <FadeIn delay={400}>
-                  <div className="relative rounded-lg border border-zinc-800 bg-zinc-900/50 p-8 overflow-hidden">
-                    <div className="absolute top-0 left-0 w-16 h-[2px] bg-gradient-to-r from-orange-600 to-transparent" />
-                    <p className="text-[10px] text-zinc-600 uppercase tracking-[0.3em] font-mono mb-4">Capability Statements</p>
-                    <p className="text-zinc-500 text-sm mb-4 leading-relaxed">Download our capability statements for procurement.</p>
-                    <div className="flex flex-col gap-2">
-                      <a href="/Weigh-Anchor-Construction-Capability-Statement.pdf" download>
-                        <Button variant="outline" className="w-full border-zinc-700 text-zinc-400 hover:bg-zinc-800 hover:text-white hover:border-zinc-600 rounded-sm uppercase tracking-wider text-xs font-medium">
-                          Construction Services
-                        </Button>
-                      </a>
-                      <a href="/Weigh-Anchor-AI-Automation-Capability-Statement.pdf" download>
-                        <Button variant="outline" className="w-full border-zinc-700 text-zinc-400 hover:bg-zinc-800 hover:text-white hover:border-zinc-600 rounded-sm uppercase tracking-wider text-xs font-medium">
-                          Automation & AI
-                        </Button>
-                      </a>
                     </div>
                   </div>
                 </FadeIn>
