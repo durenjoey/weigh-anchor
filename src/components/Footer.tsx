@@ -58,12 +58,9 @@ export default function Footer() {
               >
                 Contact
               </Link>
-              <a href="https://www.constructioncopilot.com" className="block text-sm text-zinc-600 hover:text-white transition-colors">
-                Construction Copilot
-              </a>
-              <a href="https://www.constructioncopilot.com/blog" className="block text-sm text-zinc-600 hover:text-white transition-colors">
-                Earned value lessons
-              </a>
+              <Link href="/products" className="block text-sm text-zinc-600 hover:text-white transition-colors">
+                Products
+              </Link>
             </div>
           </div>
           <div>
@@ -71,9 +68,11 @@ export default function Footer() {
               Certifications
             </h3>
             <div className="space-y-2 text-sm text-zinc-600">
-              <p>SDVOSB</p>
-              <p>MBE</p>
-              <p>King County SCS</p>
+              {["SDVOSB", "MBE", "King County SCS"].map((c) => (
+                <Link key={c} href="/about#certifications" className="block hover:text-white transition-colors">
+                  {c}
+                </Link>
+              ))}
             </div>
           </div>
         </div>

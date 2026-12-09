@@ -18,11 +18,14 @@ import { VERIFIED_STATS, clients } from "@/data/projects";
 import Link from "next/link";
 import DarkNav from "@/components/DarkNav";
 import Footer from "@/components/Footer";
+import Certifications from "@/components/Certifications";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 
 // --- Dark Map Hero Background ---
-function DarkMapBackground() {
+// `full` is the full-screen explore view: every gesture moves the map. In the hero the
+// map asks for ctrl or two fingers to zoom, so scrolling the page never gets stuck on it.
+function DarkMapBackground({ full = false }: { full?: boolean }) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const [isMapLoaded, setIsMapLoaded] = useState(false);
@@ -45,6 +48,7 @@ function DarkMapBackground() {
       antialias: true,
       attributionControl: false,
       interactive: true,
+      cooperativeGestures: !full,
     });
 
     map.current.addControl(
@@ -60,7 +64,7 @@ function DarkMapBackground() {
         map.current = null;
       }
     };
-  }, [MAPBOX_TOKEN]);
+  }, [MAPBOX_TOKEN, full]);
 
   // Add markers
   useEffect(() => {
@@ -126,8 +130,9 @@ function DarkMapBackground() {
       className: "dark-map-popup",
     });
 
-    map.current.on("mouseenter", "clients-circles", (e) => {
-      map.current!.getCanvas().style.cursor = "pointer";
+    // Hover shows the name with a mouse; a click or tap shows it too and it stays put.
+    let pinned = false;
+    const show = (e: mapboxgl.MapMouseEvent & { features?: mapboxgl.GeoJSONFeature[] }) => {
       const feature = e.features![0];
       const coordinates = (feature.geometry as GeoJSON.Point)
         .coordinates as [number, number];
@@ -143,18 +148,31 @@ function DarkMapBackground() {
           </div>`
         )
         .addTo(map.current!);
+    };
+
+    map.current.on("mouseenter", "clients-circles", (e) => {
+      map.current!.getCanvas().style.cursor = "pointer";
+      if (!pinned) show(e);
     });
 
     map.current.on("mouseleave", "clients-circles", () => {
       map.current!.getCanvas().style.cursor = "";
-      popup.remove();
+      if (!pinned) popup.remove();
     });
 
-    map.current.on("click", "clients-circles", (e) => {
-      const feature = e.features![0];
-      const coordinates = (feature.geometry as GeoJSON.Point)
-        .coordinates as [number, number];
-      map.current!.flyTo({ center: coordinates, zoom: 8, duration: 1500 });
+    map.current.on("click", (e) => {
+      // The dots are small, so a tap counts within 10px of one.
+      const hit = map.current!.queryRenderedFeatures(
+        [[e.point.x - 10, e.point.y - 10], [e.point.x + 10, e.point.y + 10]],
+        { layers: ["clients-circles"] }
+      );
+      if (hit.length) {
+        pinned = true;
+        show({ ...e, features: hit } as mapboxgl.MapMouseEvent & { features?: mapboxgl.GeoJSONFeature[] });
+      } else {
+        pinned = false;
+        popup.remove();
+      }
     });
   }, [isMapLoaded]);
 
@@ -358,12 +376,14 @@ function FadeIn({
 }
 
 export default function Home() {
-  const [mounted, setMounted] = useState(false);
   const [mapExplore, setMapExplore] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    if (!mapExplore) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMapExplore(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mapExplore]);
 
   return (
     <div className="min-h-screen bg-[#0d0f13] text-zinc-300">
@@ -402,16 +422,18 @@ export default function Home() {
         logoHeight="h-14"
       />
 
-      {/* Fullscreen map explore — mobile only */}
+      {/* Full-screen map: drag, zoom and click the dots */}
       {mapExplore && (
-        <div className="fixed inset-0 z-50 bg-[#0d0f13]">
-          <DarkMapBackground />
+        <div role="dialog" aria-modal="true" aria-label="Map of project locations" className="fixed inset-0 z-50 bg-[#0d0f13]">
+          <DarkMapBackground full />
           <div className="fixed top-4 left-0 right-0 z-50 flex items-center justify-between px-4">
             <span className="text-[10px] text-zinc-400 uppercase tracking-[0.2em] font-mono bg-zinc-900/80 px-4 py-2 rounded-full border border-zinc-800 backdrop-blur-sm">
               Explore Our Project Locations
             </span>
             <button
               onClick={() => setMapExplore(false)}
+              aria-label="Close the map"
+              autoFocus
               className="p-3 rounded-full bg-zinc-900/90 border border-zinc-700 text-white backdrop-blur-sm shadow-lg"
             >
               <X className="h-5 w-5" />
@@ -419,7 +441,7 @@ export default function Home() {
           </div>
           <div className="fixed bottom-6 left-0 right-0 text-center">
             <span className="text-[10px] text-zinc-500 uppercase tracking-[0.2em] font-mono bg-zinc-900/80 px-4 py-2 rounded-full border border-zinc-800 backdrop-blur-sm">
-              Pinch to zoom &bull; Drag to explore
+              Drag to move &bull; Zoom in &bull; Click a dot for the name
             </span>
           </div>
         </div>
@@ -505,10 +527,10 @@ export default function Home() {
             {/* Explore map button */}
             <button
               onClick={() => setMapExplore(true)}
-              className="mt-8 flex items-center gap-2 text-[10px] text-zinc-500 uppercase tracking-[0.2em] font-mono hover:text-orange-500 transition-colors cursor-pointer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/70 px-4 py-2.5 text-[11px] text-zinc-300 uppercase tracking-[0.2em] font-mono backdrop-blur-sm hover:border-orange-500/60 hover:text-orange-400 transition-colors cursor-pointer"
             >
               <Map className="h-3.5 w-3.5" />
-              Explore our project locations
+              Explore the map
             </button>
           </div>
         </div>
@@ -545,7 +567,10 @@ export default function Home() {
                 </div>
               </div>
             ))}
-            <div className="py-10 px-6 text-center flex flex-col justify-end">
+            <Link
+              href="/about#certifications"
+              className="group py-10 px-6 text-center flex flex-col justify-end transition-colors hover:bg-zinc-900"
+            >
               {/* Official SBA VetCert icon, byte-for-byte from SBA's decals-and-icons.zip
                   (sba.gov/brand/for-partners/sba-certified-businesses). SBA rules: use it
                   unaltered, so no opacity, filter, recolor or crop; scale proportionally only.
@@ -561,10 +586,10 @@ export default function Home() {
                   className="block h-14 lg:h-16 w-auto"
                 />
               </div>
-              <div className="text-[10px] text-zinc-600 mt-3 uppercase tracking-[0.2em] font-mono">
+              <div className="text-[10px] text-zinc-600 mt-3 uppercase tracking-[0.2em] font-mono transition-colors group-hover:text-orange-500">
                 Veteran Owned
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -701,6 +726,8 @@ export default function Home() {
           </div>
         </section>
       </FadeIn>
+
+      <Certifications />
 
       {/* CTA — industrial slab */}
       <section className="py-24 relative overflow-hidden">

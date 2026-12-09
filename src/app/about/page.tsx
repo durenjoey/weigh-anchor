@@ -2,8 +2,10 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
+import Certifications from "@/components/Certifications";
 import DarkNav from "@/components/DarkNav";
 import Footer from "@/components/Footer";
 
@@ -31,6 +33,15 @@ function FadeIn({ children, className = "", delay = 0 }: { children: React.React
     </div>
   );
 }
+
+const FOUNDER_ROLES = [
+  { years: "2022 to now", org: "Weigh Anchor", role: "Founder and President" },
+  { years: "2021 to 2023", org: "Arcadis", role: "Program Manager at a Fortune 500 pharmaceutical campus" },
+  { years: "2019 to 2022", org: "Blue Trident", role: "Project Manager and Account Leader, VA healthcare construction" },
+  { years: "2018 to 2019", org: "CBRE", role: "Associate Project Manager on Microsoft's campus redevelopment" },
+  { years: "2017 to 2018", org: "Derian", role: "Project Engineer on a wastewater treatment facility at Prudhoe Bay, Alaska" },
+  { years: "2012 to 2017", org: "United States Air Force", role: "Engineering Technician, then QA Manager and Construction Manager" },
+];
 
 export default function AboutPage() {
   return (
@@ -109,6 +120,65 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Founder. The paragraphs are from Joey's own 40 Under 40 sheet (2026-12-09); the roles
+          and years are the ones on joeyduren.com. */}
+      <section id="founder" className="scroll-mt-20 py-24 border-t-2 border-zinc-800">
+        <div className="container mx-auto px-4 lg:px-6">
+          <div className="max-w-5xl mx-auto grid gap-12 md:grid-cols-[280px_1fr] md:gap-16">
+            <FadeIn>
+              <div className="relative mx-auto w-56 md:w-full overflow-hidden rounded-lg border border-zinc-800">
+                <Image
+                  src="/assets/team/ceo.jpeg"
+                  alt="Joey Duren, founder of Weigh Anchor"
+                  width={724}
+                  height={1086}
+                  className="block h-auto w-full"
+                />
+              </div>
+            </FadeIn>
+            <div>
+              <FadeIn>
+                <p className="text-[10px] text-zinc-600 uppercase tracking-[0.3em] font-mono mb-4">Founder</p>
+                <h2 className="text-3xl lg:text-4xl font-black text-white tracking-tight">Joey Duren</h2>
+                <p className="mt-2 text-zinc-500">Founder and President</p>
+                <p className="mt-8 text-zinc-400 leading-relaxed text-lg">
+                  Joey started in construction as a laborer. He served in an Air Force Civil Engineer Squadron as a
+                  surveyor and construction manager, then worked as a general contractor and as an owner&apos;s
+                  representative.
+                </p>
+                <p className="mt-5 text-zinc-500 leading-relaxed">
+                  He has led close to 1,000 construction projects across 22 states, territories and international
+                  locations. He founded Weigh Anchor in March 2022 and serves on the advisory board of Construction
+                  for Change.
+                </p>
+              </FadeIn>
+              <FadeIn delay={100}>
+                <ol className="mt-10 border-l border-zinc-800">
+                  {FOUNDER_ROLES.map((r) => (
+                    <li key={r.org} className="relative pl-6 pb-7 last:pb-0">
+                      <span className="absolute -left-[5px] top-1.5 h-[9px] w-[9px] rounded-full bg-orange-500" aria-hidden />
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-600">{r.years}</p>
+                      <p className="mt-1 font-bold tracking-tight text-white">{r.org}</p>
+                      <p className="text-sm leading-relaxed text-zinc-500">{r.role}</p>
+                    </li>
+                  ))}
+                </ol>
+              </FadeIn>
+              <a
+                href="https://www.joeyduren.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-10 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-500 hover:text-orange-400 transition-colors"
+              >
+                joeyduren.com
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SDVOSB + What We Do — condensed intro strip */}
       <FadeIn>
         <section className="py-16 border-y-2 border-zinc-800 bg-zinc-900/30">
@@ -126,22 +196,19 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <p className="text-[10px] text-zinc-600 uppercase tracking-[0.3em] font-mono mb-4">Certification</p>
-                  <p className="text-zinc-400 leading-relaxed mb-6">
+                  <p className="text-zinc-400 leading-relaxed">
                     We&apos;re a certified Service-Disabled Veteran-Owned Small Business. It&apos;s where we come from and how we operate: with structure, accountability, and a bias toward action.
                   </p>
-                  <div className="flex flex-wrap gap-3">
-                    {["SDVOSB", "MBE", "King County SCS"].map((cert, i) => (
-                      <div key={i} className="px-3 py-1.5 rounded-sm border border-zinc-700 bg-zinc-900/80 text-xs text-zinc-400 uppercase tracking-widest font-mono">
-                        {cert}
-                      </div>
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
       </FadeIn>
+
+      <div className="-mt-0.5">
+        <Certifications heading="Three certifications." />
+      </div>
 
       {/* What Sets Us Apart */}
       <section className="py-24">

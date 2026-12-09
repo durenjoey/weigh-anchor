@@ -175,7 +175,7 @@ export default function RootLayout({
                 minValue: 2,
                 maxValue: 10,
               },
-              foundingDate: "2020",
+              foundingDate: "2022-03",
               naics: "236220",
               isicV4: "4100",
             }),

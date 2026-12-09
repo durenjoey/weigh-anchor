@@ -18,19 +18,9 @@ const NAV_ITEMS: NavItem[] = [
       { href: "/services", label: "Construction" },
     ],
   },
-  {
-    label: "Products",
-    // The product pages moved to constructioncopilot.com. Link there directly:
-    // a local /products href makes next/link prefetch an RSC payload that
-    // redirects cross-origin, which the CSP (connect-src) blocks on every page.
-    href: "https://www.constructioncopilot.com",
-    children: [
-      { href: "https://www.constructioncopilot.com/construction-copilot-gpt", label: "Construction Copilot GPT" },
-      { href: "https://www.constructioncopilot.com/products#daily-report", label: "Daily Report" },
-      { href: "https://www.constructioncopilot.com/drawings", label: "Drawings" },
-      { href: "https://www.constructioncopilot.com/blog", label: "Earned value lessons" },
-    ],
-  },
+  // Products is a page on this site. It says the software lives on constructioncopilot.com
+  // before anyone is sent there (Joey, 2026-12-09: no jumping sites without warning).
+  { href: "/products", label: "Products" },
   { href: "/about", label: "About" },
 ];
 

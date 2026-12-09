@@ -46,7 +46,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
-    // /products, /products/daily-report (incl. /privacy and /terms), and
+    {
+      url: `${baseUrl}/products`,
+      lastModified: new Date("2026-12-09"),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    // /products/daily-report (incl. /privacy and /terms) and
     // /products/construction-copilot-gpt redirect to constructioncopilot.com
     // (see next.config.ts redirects) so they must not be listed here.
   ];
